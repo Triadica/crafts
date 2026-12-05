@@ -2,7 +2,7 @@
   "name": "triadica-crafts",
   "private": true,
   "packageManager": "yarn@4.18.0",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "repository": "git@github.com:Triadica/crafts.git",
   "author": "tiye <jiyinyiyong@gmail.com>",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "vite": "8.3.4"
   },
   "dependencies": {
-    "@calcit/procs": "0.58.2",
+    "@calcit/procs": "0.60.1",
     "@calcit/std": "0.0.3",
     "@triadica/touch-control": "0.0.3",
     "mobile-detect": "^1.4.5",
