@@ -1157,7 +1157,7 @@
                             [] (rand-shift 80 100) (rand 100) (rand 2)
                             List Number
                   :width 0.3
-                  ; :get-uniforms $ fn () $ &js-object :time
+                  ; :get-uniforms $ fn () $ calcit.js/&js-object :time
                     &* 0.001 $ -
                       :timestamp $ js-ffi.shared/date-now-snapshot
                       , start-time
@@ -1236,7 +1236,7 @@
                   :from $ [] 0 -200 0
                   :to $ [] 0 200 0
               :width 0.5
-              ; :get-uniforms $ fn () $ &js-object :time
+              ; :get-uniforms $ fn () $ calcit.js/&js-object :time
                 &* 0.001 $ -
                   :timestamp $ js-ffi.shared/date-now-snapshot
                   , start-time
@@ -1318,7 +1318,7 @@
                           , 0
                         :to base
                 :width 2
-                :get-uniforms $ fn () $ &js-object :time
+                :get-uniforms $ fn () $ calcit.js/&js-object :time
                   &* 0.001 $ -
                     :timestamp $ js-ffi.shared/date-now-snapshot
                     , start-time
@@ -1423,7 +1423,7 @@
                               v-scale y $ * size $ .unwrap (nth to 1)
                             :color-index seed
                 :width 0.12
-                :get-uniforms $ fn () $ &js-object :time
+                :get-uniforms $ fn () $ calcit.js/&js-object :time
                   &* 0.08 $ - (js-ffi.shared/performance-now) start-time
           :examples $ []
           :schema $ quote $ Fn
@@ -1587,7 +1587,7 @@
                                 - 40 $ / 40000 idx
                                 * r $ sin theta
                             ; [] (* 10 rot) (* idx 1) 0
-              :get-uniforms $ fn () $ &js-object :time
+              :get-uniforms $ fn () $ calcit.js/&js-object :time
                 &* 0.01 $ - start $ :timestamp (js-ffi.shared/date-now-snapshot)
           :examples $ []
           :schema $ quote $ Fn
@@ -1680,13 +1680,13 @@
           :schema $ quote $ Fn Operation Payload (-> Unit) (:generics Operation Payload) (:features :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
-            if dev? $ load-console-formatter!
-            twgl/setDefaults $ &js-object :attribPrefix |a_
+            if dev? $ calcit.js/load-console-formatter!
+            twgl/setDefaults $ calcit.js/&js-object :attribPrefix |a_
             ; inject-hud!
             reset-canvas-size! canvas
             let
                 host $ js-cast canvas 'app.main/CanvasHost
-                context $ host .get-context |webgl $ &js-object :antialias true
+                context $ host .get-context |webgl $ calcit.js/&js-object :antialias true
               if (js-present? context)
                 reset! *gl-context $ Some context
                 raise |WebGL-context-unavailable
@@ -1694,7 +1694,7 @@
             render-control!
             start-control-loop! 10 on-control-event
             add-watch! *store :change $ fn (v _p) (render-app!)
-            set! js/window.onresize $ fn (event) (reset-canvas-size! canvas) (render-app!)
+            calcit.js/set! js/window.onresize $ fn (event) (reset-canvas-size! canvas) (render-app!)
             setup-mouse-events! canvas
             ; flipped js/setInterval 4000 $ fn () $ dispatch! :inc nil
             , &unit
@@ -1706,7 +1706,7 @@
               do (remove-watch! *store :change)
                 add-watch! *store :change $ fn (v _p) (render-app!)
                 replace-control-loop! 10 on-control-event
-                set! js/window.onresize $ fn (event) (reset-canvas-size! canvas) (render-app!)
+                calcit.js/set! js/window.onresize $ fn (event) (reset-canvas-size! canvas) (render-app!)
                 setup-mouse-events! canvas
                 render-app!
                 hud! |ok~ |OK
